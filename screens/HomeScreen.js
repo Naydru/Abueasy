@@ -1,0 +1,202 @@
+// ==================================================
+// IMPORTACIONES
+// ==================================================
+
+import React, { useState } from 'react';
+
+import {
+  View,             // Es un contenedor para otros componentes
+  Text,             // Permite mostrar texto
+  StyleSheet,       // Permite crear los estilos
+  Pressable,        // Permite crear botones dinamicos
+  Image,            // Permite mostrar imagenes
+  ScrollView,       // Permite hacer scroll en la pantalla
+  Alert             // Manda mnesajes de alerta al usuario
+} from 'react-native';
+
+
+// ==================================================
+// COMPONENTE PRINCIPAL
+// ==================================================
+
+export default function HomeScreen({ navigation }) {
+
+  // -- Contador para desbloquear configuración oculta --
+
+  // Se declara el estado contadorToques y una funcion setContadorToques para actualizarlo Se inicializa en 0.
+  const [contadorToques, setContadorToques] = useState(0);
+
+
+
+  // -- DEsbloquear menu de configuracion --
+
+  const tocarLogo = () => {
+
+    const nuevoContador = contadorToques + 1;
+
+    setContadorToques(nuevoContador);
+
+    
+
+    if (nuevoContador >= 5) {
+
+      // Despues implementaremos el PIN
+
+      setContadorToques(0); // Reiniciamos el contador
+
+      Alert.alert(
+        'Modo de Configuracion'
+      );
+
+      navigation.navigate('Configuracion');
+    }
+  };
+
+
+  // ==================================================
+  // INTERFAZ
+  // ==================================================
+
+  return (
+
+    <ScrollView
+      contentContainerStyle={styles.container}
+    >
+
+      {/*--Logo Pequeño--*/}
+      {/*Este logo tambien funciona como boton*/}
+
+      <Pressable onPress={tocarLogo}>                         {/*Si el usuario toca el logo, se llama a la función tocarLogo*/}
+
+        <Image
+          source={require('../assets/logo_pequeno.png')}
+          style={styles.logo}
+        />
+
+      </Pressable>
+
+
+      {/*--Logo Texto--*/}
+
+      <Image
+        source={require('../assets/logo_letras.png')}
+        style={styles.logoTexto}
+        resizeMode="contain"
+      />
+
+
+      {/*--Boton Llamar--*/}
+
+      <Pressable
+        style={[styles.boton, styles.verde]}
+        onPress={() =>
+          navigation.navigate('Contactos')
+        }
+      >
+
+        <Text style={styles.textoBoton}>
+          LLAMAR
+        </Text>
+
+      </Pressable>
+
+
+      {/*--Boton Mis Aplicaciones--*/}
+
+      <Pressable
+        style={[styles.boton, styles.azul]}
+      >
+
+        <Text style={styles.textoBoton}>
+          MIS APLICACIONES
+        </Text>
+
+      </Pressable>
+
+
+      {/*--Boton Mis Documentos--*/}
+
+      <Pressable
+        style={[styles.boton, styles.naranja]}
+        onPress={() =>
+          navigation.navigate('Documentos')
+        }
+      >
+
+        <Text style={styles.textoBoton}>
+          MIS DOCUMENTOS
+        </Text>
+
+      </Pressable>
+
+    </ScrollView>
+
+  );
+
+}
+
+
+// ==================================================
+// ESTILOS
+// ==================================================
+
+const styles = StyleSheet.create({
+
+  container: {
+    flexGrow: 1,                            // Permite que el contenido se expanda y haga scroll si es necesario
+    backgroundColor: '#ffffff',
+    alignItems: 'center',                   // Centrar horizontalmente el contenido
+    justifyContent: 'center',               // Centrar verticalmente el contenido
+    padding: 20,                            // Espacio alrededor del contenido
+  },
+
+  // Imagen Logo pequeño (Solo imagen)
+  logo: {
+    width: 210,
+    height: 170,
+    marginBottom: 10,
+  },
+
+  // Imgen Logo texto ( Solo letras)
+  logoTexto: {
+    width: 320,
+    height: 90,
+    marginBottom: 30,
+  },
+
+  boton: {
+    width: '100%',
+    height: 120,
+    borderRadius: 25,
+    marginBottom: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  textoBoton: {
+    color: 'white',
+    fontSize: 32,
+    fontWeight: 'bold',
+  },
+
+  // Boton llmar
+  verde: {
+    backgroundColor: '#57C785',
+  },
+
+  // Boton Aplicaciones
+  azul: {
+    backgroundColor: '#4A9BFF',
+  },
+
+  // Boton documentos
+  naranja: {
+    backgroundColor: '#F1B248',
+  },
+
+  // Boton emergencia
+  rojo: {
+    backgroundColor: '#F45A5A',
+  },
+
+});

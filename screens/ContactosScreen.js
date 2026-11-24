@@ -1,0 +1,203 @@
+// ==================================================
+// IMPORTACIONES
+// ==================================================
+
+// Importamos React y Hooks
+import React, {
+    useState,
+    useEffect
+} from 'react';
+
+// Importamos componentes de React Native
+import {
+    View,
+    Text,
+    StyleSheet,
+    Pressable,
+    ScrollView,
+    Alert,
+    Linking             // Permite abrir enlaces externos en este caso llamadas
+} from 'react-native';
+
+// Importamos AsyncStorage
+import AsyncStorage
+from '@react-native-async-storage/async-storage';
+
+// Importamos useFocusEffect para actualizar
+// la lista cada vez que entremos a la pantalla
+import {
+    useFocusEffect
+} from '@react-navigation/native';
+
+
+// Pantalla principal de llamadas rapidas
+export default function ContactosScreen() {
+
+    // Lista de contactos favoritos
+    const [contactos, setContactos] =
+        useState([]);
+
+
+    // Cargar contactos al entrar a la pantalla
+    useFocusEffect(
+
+        React.useCallback(() => {
+
+            cargarContactos();
+
+        }, [])
+
+    );
+
+
+    // Recuperar favoritos guardados 
+    const cargarContactos = async () => {
+
+        try {
+
+            const datos =
+                await AsyncStorage.getItem(
+                    'contactos'
+                );
+
+            if (datos !== null) {
+
+                setContactos(
+                    JSON.parse(datos)
+                );
+
+            } else {
+
+                setContactos([]);
+
+            }
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+        }
+
+    };
+
+
+    // Mostrar confirmación antes de llamar
+    const llamarContacto = (nombre,telefono) => {
+
+        Alert.alert(
+            'Confirmar llamada',
+            `¿Desea llamar a ${nombre}?`,
+
+            [{text: 'Cancelar',style: 'cancel'},
+             {text: 'Llamar', onPress: () => {Linking.openURL(`tel:${telefono}`);}}
+            ]
+        );
+    };
+
+  // ==================================================
+  // INTERFAZ
+  // ==================================================
+    return (
+
+        <ScrollView
+            contentContainerStyle={styles.container}
+        >
+
+            {/*Título*/}
+
+            <Text style={styles.titulo}>
+                Contactos
+            </Text>
+
+
+            {/*Mensaje si no existen favoritos*/}
+
+            {contactos.length === 0 && (
+                    <Text style={styles.mensaje}>
+                        Aun no hay contactos favoritos.
+                    </Text>
+                )
+            }
+
+
+            {/*Recorrer todos los contactos favoritos*/}
+
+            {
+                contactos.map(contacto => (
+
+                    <Pressable
+                        key={contacto.id}
+                        style={styles.tarjeta}
+
+                        onPress={() => llamarContacto(contacto.nombre,contacto.telefono)}
+                    >
+                        {/*Nombre de contacto en la tarjeta*/}
+                        <Text style={styles.nombre}>
+                            {contacto.nombre}
+                        </Text>
+                        
+                        {/*Numero telefonico de contacto en la tarjeta*/}
+                        <Text style={styles.telefono}>
+                            {contacto.telefono}
+                        </Text>
+
+                    </Pressable>
+                ))
+            }
+        </ScrollView>
+    );
+}
+
+
+// ==================================================
+// ESTILOS
+// ==================================================
+const styles = StyleSheet.create({
+
+    container: {
+        flexGrow: 1,
+        backgroundColor: '#F4F8FC',
+        padding: 20,
+        alignItems: 'center'
+    },
+
+    // Estilo para el titulo de la pantalla
+    titulo: {
+        fontSize: 32,
+        fontWeight: 'bold',
+        marginBottom: 25
+    },
+
+    // Estilo para mensajes simples
+    mensaje: {
+        fontSize: 18,
+        textAlign: 'center',
+        marginTop: 30
+    },
+
+    // Estilo para cada contacto en la lista
+    tarjeta: {
+        width: '100%',
+        backgroundColor: '#57C785',
+        borderRadius: 20,
+        padding: 20,
+        marginBottom: 15
+    },
+
+    // Estilo para el nombre del contacto
+    nombre: {
+        fontSize: 24,
+        color: 'white',
+        fontWeight: 'bold'
+    },
+
+    // Estilo para el numero telefonico del contacto
+    telefono: {
+        fontSize: 18,
+        color: 'white',
+        marginTop: 5
+    }
+
+});
