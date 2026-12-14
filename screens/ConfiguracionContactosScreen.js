@@ -3,10 +3,7 @@
 // ==================================================
 
 // Importamos React y Hooks
-import React, {
-    useState,
-    useEffect
-} from 'react';
+import React, {useState,useEffect} from 'react';
 
 // Importamos componentes de React Native
 import {
@@ -14,9 +11,10 @@ import {
     Text,             // Permite mostrar texto
     StyleSheet,       // Permite crear los estilos
     Pressable,        // Permite crear botones dinamicos
-    FlatList,
-    Modal,
+    FlatList,         // Permite crear listas de elementos
+    Modal,            // Permite crear modales
     Alert             // Manda mnesajes de alerta al usuario
+    
 } from 'react-native';
 
 // Importamos contactos del dispositivo
@@ -228,17 +226,21 @@ export default function ConfiguracionContactosScreen() {
 
     };
 
+// ==================================================
+// INTERFAZ
+// ==================================================
 
     return (
 
         <View style={styles.container}>
-
+            
+            {/*--Titulo--*/}
             <Text style={styles.titulo}>
                 Contactos Favoritos
             </Text>
 
 
-            {/* Botón agregar */}
+            {/*--Boton agregar--*/}
 
             <Pressable
 
@@ -257,7 +259,7 @@ export default function ConfiguracionContactosScreen() {
             </Pressable>
 
 
-            {/* Lista favoritos */}
+            {/*--Lista favoritos--*/}
 
             <FlatList
 
@@ -312,7 +314,7 @@ export default function ConfiguracionContactosScreen() {
             />
 
 
-            {/* Modal contactos teléfono */}
+            {/*--Modal contactos telefono--*/}
 
             <Modal
 
@@ -409,6 +411,7 @@ export default function ConfiguracionContactosScreen() {
 // ==================================================
 // ESTILOS
 // ==================================================
+
 const styles = StyleSheet.create({
 
     container: {

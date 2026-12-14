@@ -14,7 +14,10 @@ import {
 } from 'react-native';
 
 
-// Pantalla de configuración administrativa
+// ==================================================
+// COMPONENTE PRINCIPAL
+// ==================================================
+
 export default function ConfiguracionScreen({ navigation }) {
 
     
@@ -25,13 +28,13 @@ export default function ConfiguracionScreen({ navigation }) {
 
         <View style={styles.container}>
 
-            {/* Título principal */}
+            {/*--Titulo--*/}
             <Text style={styles.titulo}>
                 Configuración
             </Text>
 
 
-            {/*Administración de contactos*/}
+            {/*--Boton Administracion de contactos--*/}
             <Pressable
                 style={styles.opcion}
                 onPress={() =>
@@ -48,43 +51,42 @@ export default function ConfiguracionScreen({ navigation }) {
             </Pressable>
 
 
-            {/*Administración de aplicaciones favoritas (futuro)*/}
+            {/*--Boton Administracion de aplicaciones favoritas--*/}
             <Pressable
                 style={styles.opcion}
+                onPress={() => navigation.navigate('ConfiguracionAplicaciones')}
             >
-
                 <Text style={styles.textoOpcion}>
-                    Aplicaciones favoritas
+                    Aplicaciones
                 </Text>
-
             </Pressable>
 
 
-            {/*Administración de documentos (faltas mover)*/}
+            {/*--Boton Administracion de documentos--*/}
             <Pressable
                 style={styles.opcion}
+                onPress={() =>
+                    navigation.navigate('ConfiguracionDocumentos')
+                }
             >
-
                 <Text style={styles.textoOpcion}>
                     Documentos
                 </Text>
-
             </Pressable>
 
 
-            {/*Administración de tamaño de fuente (futuro)*/}
+            {/*--Boton Administracion de tamaño de fuente--*/}
             <Pressable
                 style={styles.opcion}
+                onPress={() => navigation.navigate('ConfiguracionFuente')}
             >
-
                 <Text style={styles.textoOpcion}>
                     Tamaño de Fuente
                 </Text>
-
             </Pressable>
 
 
-            {/*Administración de tema y contraste (futuro)*/}
+            {/*--Boton Administracion de tema y contraste (futuro)*/}
             <Pressable
                 style={styles.opcion}
             >
@@ -105,6 +107,7 @@ export default function ConfiguracionScreen({ navigation }) {
 // ==================================================
 // ESTILOS
 // ==================================================
+
 const styles = StyleSheet.create({
 
     container: {

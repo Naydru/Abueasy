@@ -2,16 +2,18 @@
 // IMPORTACIONES
 // ==================================================
 
+// Importamos React y Hooks
 import React, { useState } from 'react';
 
+// Importamos componentes de React Native
 import {
-  View,             // Es un contenedor para otros componentes
-  Text,             // Permite mostrar texto
-  StyleSheet,       // Permite crear los estilos
-  Pressable,        // Permite crear botones dinamicos
-  Image,            // Permite mostrar imagenes
-  ScrollView,       // Permite hacer scroll en la pantalla
-  Alert             // Manda mnesajes de alerta al usuario
+    View,             // Es un contenedor para otros componentes
+    Text,             // Permite mostrar texto
+    StyleSheet,       // Permite crear los estilos
+    Pressable,        // Permite crear botones dinamicos
+    Image,            // Permite mostrar imagenes
+    ScrollView,       // Permite hacer scroll en la pantalla
+    Alert             // Manda mnesajes de alerta al usuario
 } from 'react-native';
 
 
@@ -21,14 +23,14 @@ import {
 
 export default function HomeScreen({ navigation }) {
 
-  // -- Contador para desbloquear configuración oculta --
+  // -- CONTADOR PARA DESBLOQUEAR CONFIGURACIÓN OCULTA --
 
-  // Se declara el estado contadorToques y una funcion setContadorToques para actualizarlo Se inicializa en 0.
+  // Se declara el estado contadorToques y una funcion setContadorToques para actualizarlo Se inicializa en 0
   const [contadorToques, setContadorToques] = useState(0);
 
 
 
-  // -- DEsbloquear menu de configuracion --
+  // Dsbloquear menu de configuracion
 
   const tocarLogo = () => {
 
@@ -44,11 +46,7 @@ export default function HomeScreen({ navigation }) {
 
       setContadorToques(0); // Reiniciamos el contador
 
-      Alert.alert(
-        'Modo de Configuracion'
-      );
-
-      navigation.navigate('Configuracion');
+      navigation.navigate('Pin');
     }
   };
 
@@ -65,8 +63,8 @@ export default function HomeScreen({ navigation }) {
 
       {/*--Logo Pequeño--*/}
       {/*Este logo tambien funciona como boton*/}
-
-      <Pressable onPress={tocarLogo}>                         {/*Si el usuario toca el logo, se llama a la función tocarLogo*/}
+      {/*Si el usuario toca el logo, se llama a la función tocarLogo*/}
+      <Pressable onPress={tocarLogo}>
 
         <Image
           source={require('../assets/logo_pequeno.png')}
@@ -104,13 +102,12 @@ export default function HomeScreen({ navigation }) {
       {/*--Boton Mis Aplicaciones--*/}
 
       <Pressable
-        style={[styles.boton, styles.azul]}
+          style={[styles.boton, styles.azul]}
+          onPress={() => navigation.navigate('Aplicaciones')}
       >
-
-        <Text style={styles.textoBoton}>
-          MIS APLICACIONES
-        </Text>
-
+          <Text style={styles.textoBoton}>
+              MIS APLICACIONES
+          </Text>
       </Pressable>
 
 

@@ -10,27 +10,29 @@ import React, {
 
 // Importamos componentes de React Native
 import {
-    View,
-    Text,
-    StyleSheet,
-    Pressable,
-    ScrollView,
-    Alert,
-    Linking             // Permite abrir enlaces externos en este caso llamadas
+    View,               // Es un contenedor para otros componentes
+    Text,               // Permite mostrar texto
+    StyleSheet,         // Permite crear los estilos
+    Pressable,          // Permite crear botones dinamicos
+    ScrollView,         // Permite crear listas de elementos
+    Alert,               // Manda mnesajes de alerta al usuario
+    Linking             // Permite abrir enlaces externos ejemplo las llamadas
 } from 'react-native';
 
 // Importamos AsyncStorage
 import AsyncStorage
 from '@react-native-async-storage/async-storage';
 
-// Importamos useFocusEffect para actualizar
-// la lista cada vez que entremos a la pantalla
+// Importamos useFocusEffect para actualizar la lista cada vez que entremos a la pantalla
 import {
     useFocusEffect
 } from '@react-navigation/native';
 
 
-// Pantalla principal de llamadas rapidas
+// ==================================================
+// COMPONENTE PRINCIPAL
+// ==================================================
+
 export default function ContactosScreen() {
 
     // Lista de contactos favoritos
@@ -96,23 +98,22 @@ export default function ContactosScreen() {
         );
     };
 
-  // ==================================================
-  // INTERFAZ
-  // ==================================================
+// ==================================================
+// INTERFAZ
+// ==================================================
     return (
 
         <ScrollView
             contentContainerStyle={styles.container}
         >
 
-            {/*Título*/}
-
+            {/*--Titulo--*/}
             <Text style={styles.titulo}>
                 Contactos
             </Text>
 
 
-            {/*Mensaje si no existen favoritos*/}
+            {/*--Mensaje si no existen favoritos--*/}
 
             {contactos.length === 0 && (
                     <Text style={styles.mensaje}>
@@ -133,12 +134,12 @@ export default function ContactosScreen() {
 
                         onPress={() => llamarContacto(contacto.nombre,contacto.telefono)}
                     >
-                        {/*Nombre de contacto en la tarjeta*/}
+                        {/*--Nombre de contacto en la tarjeta--*/}
                         <Text style={styles.nombre}>
                             {contacto.nombre}
                         </Text>
                         
-                        {/*Numero telefonico de contacto en la tarjeta*/}
+                        {/*--Numero telefonico de contacto en la tarjeta--*/}
                         <Text style={styles.telefono}>
                             {contacto.telefono}
                         </Text>
@@ -154,6 +155,7 @@ export default function ContactosScreen() {
 // ==================================================
 // ESTILOS
 // ==================================================
+
 const styles = StyleSheet.create({
 
     container: {
