@@ -24,10 +24,10 @@ import AsyncStorage
 from '@react-native-async-storage/async-storage';
 
 // Importamos useFocusEffect para actualizar la lista cada vez que entremos a la pantalla
-import {
-    useFocusEffect
-} from '@react-navigation/native';
+import {useFocusEffect} from '@react-navigation/native';
 
+// Importamos la configuracion global de fuente
+import { useFont } from '../context/FontContext';
 
 // ==================================================
 // COMPONENTE PRINCIPAL
@@ -35,6 +35,9 @@ import {
 
 export default function ContactosScreen() {
 
+    // Recuperamos la escala de fuente seleccionada
+    const { escalaFuente } = useFont();
+    
     // Lista de contactos favoritos
     const [contactos, setContactos] =
         useState([]);
@@ -44,9 +47,7 @@ export default function ContactosScreen() {
     useFocusEffect(
 
         React.useCallback(() => {
-
             cargarContactos();
-
         }, [])
 
     );
@@ -63,23 +64,18 @@ export default function ContactosScreen() {
                 );
 
             if (datos !== null) {
-
                 setContactos(
                     JSON.parse(datos)
                 );
 
             } else {
-
                 setContactos([]);
-
             }
 
         }
 
         catch (error) {
-
             console.log(error);
-
         }
 
     };
@@ -108,7 +104,7 @@ export default function ContactosScreen() {
         >
 
             {/*--Titulo--*/}
-            <Text style={styles.titulo}>
+            <Text style={[styles.titulo, {fontSize:32 * escalaFuente}]}>
                 Contactos
             </Text>
 
@@ -116,7 +112,7 @@ export default function ContactosScreen() {
             {/*--Mensaje si no existen favoritos--*/}
 
             {contactos.length === 0 && (
-                    <Text style={styles.mensaje}>
+                    <Text style={[styles.mensaje, {fontSize:18 * escalaFuente}]}>
                         Aun no hay contactos favoritos.
                     </Text>
                 )
@@ -135,12 +131,12 @@ export default function ContactosScreen() {
                         onPress={() => llamarContacto(contacto.nombre,contacto.telefono)}
                     >
                         {/*--Nombre de contacto en la tarjeta--*/}
-                        <Text style={styles.nombre}>
+                        <Text style={[styles.nombre, {fontSize:24 * escalaFuente}]}>
                             {contacto.nombre}
                         </Text>
                         
                         {/*--Numero telefonico de contacto en la tarjeta--*/}
-                        <Text style={styles.telefono}>
+                        <Text style={[styles.telefono, {fontSize:18 * escalaFuente}]}>
                             {contacto.telefono}
                         </Text>
 
@@ -184,7 +180,7 @@ const styles = StyleSheet.create({
         width: '100%',
         backgroundColor: '#57C785',
         borderRadius: 20,
-        padding: 20,
+        padding: 24,
         marginBottom: 15
     },
 

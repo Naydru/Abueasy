@@ -1,3 +1,7 @@
+// ==================================================
+// IMPORTACIONES
+// ==================================================
+
 // Importamos React y sus Hooks
 import React, { useState, useCallback } from 'react';
 
@@ -17,10 +21,19 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // Importamos useFocusEffect para actualizar la lista al entrar
 import { useFocusEffect } from '@react-navigation/native';
 
+// Importamos la configuracion global de fuente
+import { useFont } from '../context/FontContext';
 
-// Pantalla de consulta de documentos
+
+// ==================================================
+// COMPONENTE PRINCIPAL
+// ==================================================
+
 export default function DocumentosScreen({ navigation }) {
 
+    // Recuperamos la escala de fuente seleccionada
+    const { escalaFuente } = useFont();
+    
     // Lista de documentos guardados
     const [documentos, setDocumentos] = useState([]);
 
@@ -50,8 +63,6 @@ export default function DocumentosScreen({ navigation }) {
                     }
 
                 } catch (error) {
-
-                    console.log('Error al cargar documentos:', error);
 
                     if (activo) {
                         setDocumentos([]);
@@ -90,22 +101,25 @@ export default function DocumentosScreen({ navigation }) {
     };
 
 
-    // Interfaz principal
+    // ==================================================
+    // INTERFAZ
+    // ==================================================
+
     return (
 
         <View style={styles.container}>
 
-            <Text style={styles.titulo}>
+            <Text style={[styles.titulo, {fontSize: 32 * escalaFuente}]}>
                 Mis Documentos
             </Text>
 
-            <Text style={styles.descripcion}>
+            <Text style={[styles.descripcion, {fontSize: 18 * escalaFuente}]}>
                 Seleccione el documento que desea consultar.
             </Text>
 
             {/* Mensaje mientras se cargan los documentos */}
             {cargando && (
-                <Text style={styles.mensaje}>
+                <Text style={[styles.mensaje, {fontSize: 20 * escalaFuente}]}>
                     Cargando documentos...
                 </Text>
             )}
@@ -123,10 +137,9 @@ export default function DocumentosScreen({ navigation }) {
 
                     ListEmptyComponent={
 
-                        <Text style={styles.mensaje}>
-                            No hay documentos guardados.
-                            Solicite a un familiar que agregue uno
-                            desde Configuración.
+                        <Text style={[styles.mensaje, {fontSize: 20 * escalaFuente}]}>
+                            No hay documentos guardados,
+                            agregue uno desde Configuración.
                         </Text>
 
                     }
@@ -148,11 +161,11 @@ export default function DocumentosScreen({ navigation }) {
                             />
 
                             {/* Nombre asignado por el familiar */}
-                            <Text style={styles.nombre}>
+                            <Text style={[styles.nombre, {fontSize: 24 * escalaFuente}]}>
                                 {item.nombre}
                             </Text>
 
-                            <Text style={styles.indicacion}>
+                            <Text style={[styles.indicacion, {fontSize: 16 * escalaFuente}]}>
                                 Tocar para abrir
                             </Text>
 
@@ -171,7 +184,10 @@ export default function DocumentosScreen({ navigation }) {
 }
 
 
-// Estilos de la pantalla
+// ==================================================
+// ESTILOS
+// ==================================================
+
 const styles = StyleSheet.create({
 
     container: {
@@ -203,7 +219,7 @@ const styles = StyleSheet.create({
     tarjeta: {
         backgroundColor: '#FFFFFF',
         borderRadius: 20,
-        padding: 15,
+        padding: 20,
         marginBottom: 18,
         alignItems: 'center',
         borderWidth: 2,

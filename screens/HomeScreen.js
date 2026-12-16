@@ -16,6 +16,8 @@ import {
     Alert             // Manda mnesajes de alerta al usuario
 } from 'react-native';
 
+// Importamos la configuracion global de fuente
+import { useFont } from '../context/FontContext';
 
 // ==================================================
 // COMPONENTE PRINCIPAL
@@ -28,7 +30,8 @@ export default function HomeScreen({ navigation }) {
   // Se declara el estado contadorToques y una funcion setContadorToques para actualizarlo Se inicializa en 0
   const [contadorToques, setContadorToques] = useState(0);
 
-
+  // Recuperamos la escala de fuente seleccionada
+  const { escalaFuente } = useFont();
 
   // Dsbloquear menu de configuracion
 
@@ -51,6 +54,9 @@ export default function HomeScreen({ navigation }) {
   };
 
 
+  // Calculamos el tamaño del texto de los botones
+  const tamanoTexto = 32 * escalaFuente;
+  
   // ==================================================
   // INTERFAZ
   // ==================================================
@@ -75,7 +81,6 @@ export default function HomeScreen({ navigation }) {
 
 
       {/*--Logo Texto--*/}
-
       <Image
         source={require('../assets/logo_letras.png')}
         style={styles.logoTexto}
@@ -84,7 +89,6 @@ export default function HomeScreen({ navigation }) {
 
 
       {/*--Boton Llamar--*/}
-
       <Pressable
         style={[styles.boton, styles.verde]}
         onPress={() =>
@@ -92,7 +96,7 @@ export default function HomeScreen({ navigation }) {
         }
       >
 
-        <Text style={styles.textoBoton}>
+        <Text style={[styles.textoBoton, {fontSize:tamanoTexto}]}>
           LLAMAR
         </Text>
 
@@ -100,19 +104,17 @@ export default function HomeScreen({ navigation }) {
 
 
       {/*--Boton Mis Aplicaciones--*/}
-
       <Pressable
           style={[styles.boton, styles.azul]}
           onPress={() => navigation.navigate('Aplicaciones')}
       >
-          <Text style={styles.textoBoton}>
+          <Text style={[styles.textoBoton, {fontSize:tamanoTexto}]}>
               MIS APLICACIONES
           </Text>
       </Pressable>
 
 
       {/*--Boton Mis Documentos--*/}
-
       <Pressable
         style={[styles.boton, styles.naranja]}
         onPress={() =>
@@ -120,7 +122,7 @@ export default function HomeScreen({ navigation }) {
         }
       >
 
-        <Text style={styles.textoBoton}>
+        <Text style={[styles.textoBoton, {fontSize:tamanoTexto}]}>
           MIS DOCUMENTOS
         </Text>
 
@@ -156,24 +158,29 @@ const styles = StyleSheet.create({
 
   // Imgen Logo texto ( Solo letras)
   logoTexto: {
-    width: 320,
+    width: '100%',
+    maxWidth: 320,
     height: 90,
-    marginBottom: 30,
+    marginBottom: 30
   },
 
   boton: {
     width: '100%',
-    height: 120,
+    minHeight: 120,
     borderRadius: 25,
     marginBottom: 20,
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 15,
+    paddingVertical: 20
   },
 
   textoBoton: {
     color: 'white',
     fontSize: 32,
     fontWeight: 'bold',
+    textAlign: 'center',
+    flexShrink: 1,
   },
 
   // Boton llmar

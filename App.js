@@ -7,8 +7,7 @@
 // |       ├── Configuracion Contactos
 // |       ├── Configuracion Aplicaciones (pendiente, solo pantalla)
 // |       ├── Configuracion Documentos
-// |       ├── Configuracion Fuente (pendiente, solo pantalla)
-// |       └── Configuracion Tema y Contraste (pendiente)
+// |       └── Configuracion Fuente (pendiente, solo pantalla)
 // ├── Contactos
 // ├── Aplicaciones
 // └── Documentos
@@ -46,6 +45,8 @@ import AplicacionesScreen from './screens/AplicacionesScreen';
 import DocumentosScreen from './screens/DocumentosScreen';
 import DocumentoDetalleScreen from './screens/DocumentoDetalleScreen';
 
+// Importamos el proveedor de tamaño de fuente
+import { FontProvider } from './context/FontContext';
 
 // ==================================================
 // CONFIGURACION DEL NAVEGADOR
@@ -61,6 +62,7 @@ export default function App() {
 
   return (
 
+    <FontProvider>
     <NavigationContainer>
 
       <Stack.Navigator>
@@ -145,6 +147,7 @@ export default function App() {
       </Stack.Navigator>
 
     </NavigationContainer>
+    </FontProvider>
 
   );
 

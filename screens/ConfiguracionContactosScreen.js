@@ -26,7 +26,10 @@ import AsyncStorage
 from '@react-native-async-storage/async-storage';
 
 
-// Pantalla administración de contactos
+// ==================================================
+// COMPONENTE PRINCIPAL
+// ==================================================
+
 export default function ConfiguracionContactosScreen() {
 
     // Lista de favoritos
@@ -64,19 +67,14 @@ export default function ConfiguracionContactosScreen() {
                 );
 
             if (datos !== null) {
-
-                setFavoritos(
-                    JSON.parse(datos)
+                setFavoritos(JSON.parse(datos)
                 );
-
             }
 
         }
 
         catch (error) {
-
             console.log(error);
-
         }
 
     };

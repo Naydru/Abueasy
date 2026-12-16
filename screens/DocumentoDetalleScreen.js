@@ -89,7 +89,6 @@ export default function DocumentoDetalleScreen({ route }) {
 
 
             {/* Mostramos la imagen del documento */}
-
             <Image
                 source={{ uri: documento.uri }}
                 style={[
@@ -101,7 +100,6 @@ export default function DocumentoDetalleScreen({ route }) {
 
 
             {/*--Boton para ampliar o reducir--*/}
-
             <Pressable
                 style={styles.boton}
                 onPress={cambiarZoom}

@@ -85,18 +85,6 @@ export default function ConfiguracionScreen({ navigation }) {
                 </Text>
             </Pressable>
 
-
-            {/*--Boton Administracion de tema y contraste (futuro)*/}
-            <Pressable
-                style={styles.opcion}
-            >
-
-                <Text style={styles.textoOpcion}>
-                    Tema y contraste
-                </Text>
-
-            </Pressable>
-
         </View>
 
     );
